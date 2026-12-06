@@ -330,11 +330,11 @@ td.ar.qr{font-size:25px;line-height:2.1;white-space:normal;color:#f5f7ff}
 <div id="app"><div class="wrap band"><p class="muted">Loading…</p></div></div>
 <nav class="tabbar" id="tabbar"></nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="ui.js?v=5"></script>
-<script src="ui2.js?v=5"></script>
-<script src="tj.js?v=5"></script>
-<script src="surahs.js?v=5"></script>
-<script src="certs.js?v=5"></script>
+<script src="ui.js?v=6"></script>
+<script src="ui2.js?v=6"></script>
+<script src="tj.js?v=6"></script>
+<script src="surahs.js?v=6"></script>
+<script src="certs.js?v=6"></script>
 <script>
 {
 const KEY='noor-quran-v1',PASS=80,MASTER=3,N=LEVELS.length;
@@ -430,7 +430,7 @@ function paneLearn(i){const L=lv(i);const j=Math.min(ui.lesson,L.lessons.length-
   <div class="matn"><small>${t('fromMatn')}</small><p>${s.m}</p></div>
   <p class="expl" dir="${D()}">${AW(s.x)}</p>
   <div><h3 style="margin-bottom:10px">${t('keyPts')}</h3><ul class="pts">${s.p.map(x=>`<li dir="${D()}">${AW(x)}</li>`).join('')}</ul></div>
-  <div><h3 style="margin-bottom:10px">${t('examples')}</h3><div class="tablewrap"><table class="stack"><thead><tr><th>${t('cAr')}</th>${mean?`<th>${t('cMean')}</th>`:''}<th>${t('cNote')}</th></tr></thead><tbody>${s.e.map(r=>`<tr><td class="ar qr" dir="rtl">${r[0]}</td>${mean?`<td dir="auto">${esc(r[1])}</td>`:''}<td class="muted" dir="${D()}">${AW(r[2])}</td></tr>`).join('')}</tbody></table></div></div>
+  <div><h3 style="margin-bottom:10px">${t('examples')}</h3><div class="tablewrap"><table class="stack"><thead><tr><th>${t('cAr')}</th>${mean?`<th>${t('cMean')}</th>`:''}<th>${t('cNote')}</th></tr></thead><tbody>${s.e.map(r=>`<tr><td class="ar qr" dir="rtl">${QF(r[0])}</td>${mean?`<td dir="auto">${esc(r[1])}</td>`:''}<td class="muted" dir="${D()}">${AW(r[2])}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="lfoot">${done?`<span class="pill ok">${ic('check',16)} ${t('learned')}</span>`:`<button class="btn" data-act="read">${t('markL')}</button>`}
    ${j<L.lessons.length-1?`<button class="btn ghost" data-lesson="${j+1}">${t('nextL')} ${fwd()}</button>`:allRead(i)?`<button class="btn ghost" data-tab="quiz">${t('takeQ')} ${fwd()}</button>`:`<span class="sm muted">${t('learnAll')}</span>`}</div>
   </article></div>`}
@@ -529,6 +529,16 @@ const RULES={madda_necessary:['#ff5b5b',RL('Madd lāzim · 6 counts','مد لا�
 (function(){let c='';for(const k in RULES)c+=`.qr.col b.${k}{color:${RULES[k][0]}}`;const st=document.createElement('style');st.textContent=c;document.head.appendChild(st)})();
 const legendHTML=()=>`<details class="legend-q"><summary>${t('legend')}</summary><p class="sm muted" style="margin:6px 0 10px">${t('tapRule')}</p><div class="lg">${Object.keys(RULES).filter(k=>!/mutaq|mutaj|slnt/.test(k)).map(k=>`<span><i style="background:${RULES[k][0]}"></i>${RULES[k][1][S.lang]}</span>`).join('')}</div></details>`;
 
+
+/* Safari/iOS do not join Arabic letters across coloured tags: keep clusters whole and add zero-width joiners */
+const WK=(()=>{const u=navigator.userAgent;return /iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Safari\//.test(u)&&!/Chrome|Chromium|Edg|OPR|Android|Firefox/.test(u))})();
+const MK=/[ً-ٰٟۖ-ۜ۟-۪ۤۧۨ-ۭ]/;
+const DUAL='بتثجحخسشصضطظعغفقكلمنهيئىـڤکگی',RJ=DUAL+'اأإآٱٲٳدذرزوؤة';
+function QF(h){if(!WK||!h||h.indexOf('<')<0)return h;const tk=h.split(/(<[^>]*>)/);const tx=[];tk.forEach((x,i)=>{if(x&&x[0]!=='<')tx.push(i)});
+  for(let j=1;j<tx.length;j++){const i=tx[j],p=tx[j-1];let m=0;while(m<tk[i].length&&MK.test(tk[i][m]))m++;if(m&&!/\s$/.test(tk[p])){tk[p]+=tk[i].slice(0,m);tk[i]=tk[i].slice(m)}}
+  for(let j=1;j<tx.length;j++){const i=tx[j],p=tx[j-1];if(!tk[i]||!tk[p])continue;let k=tk[p].length-1;while(k>=0&&(MK.test(tk[p][k])||tk[p][k]==='‍'))k--;
+    const a=k>=0?tk[p][k]:'',b=tk[i][0];if(a&&DUAL.includes(a)&&RJ.includes(b)){tk[p]+='‍';tk[i]='‍'+tk[i]}}
+  return tk.join('')}
 /* audio */
 const AU=new Audio();AU.preload='auto';AU.setAttribute('playsinline','');let PL=null,TRY=0,WD=null;
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
@@ -563,13 +573,13 @@ function viewQuran(){const last=S.q.last;
 
 /* reader */
 function ayahHTML(n,k,v,opt){const tr=S.lang!=='ar'&&S.q.tr?`<p class="tr" dir="ltr">${esc(v[TRI[S.lang]])}</p>`:'';
-  return `<div class="ay" id="ay-${k}"><div class="qr${S.q.col?' col':''}" dir="rtl" lang="ar">${v[0]} <span class="an">﴿${AD(k)}﴾</span></div>${opt&&opt.notr?'':tr}
+  return `<div class="ay" id="ay-${k}"><div class="qr${S.q.col?' col':''}" dir="rtl" lang="ar">${QF(v[0])} <span class="an">﴿${AD(k)}﴾</span></div>${opt&&opt.notr?'':tr}
   <div class="ayb"><button class="pb" data-qact="pa" data-a="${k}" aria-label="${t('play')} ${k}">▶</button><span class="sm muted">${n}:${k}</span>${opt&&opt.extra?opt.extra(k):''}</div></div>`}
 function viewSurah(n){const m=SM(n),d=getS(n);if(S.q.last!==n){S.q.last=n;save();GC('surah-opened/'+n)}
   const ctr=`<div class="qctl"><label class="sw"><input type="checkbox" data-qset="col" ${S.q.col?'checked':''}> ${t('colours')}</label>${S.lang!=='ar'?`<label class="sw"><input type="checkbox" data-qset="tr" ${S.q.tr?'checked':''}> ${t('transl')}</label>`:''}
    <label class="sw">${t('reciter')} <select data-qset="rec">${RECS.map(r=>`<option value="${r[0]}" ${S.q.rec===r[0]?'selected':''}>${S.lang==='ar'?r[2]:r[1]}</option>`).join('')}</select></label>
    <button class="btn" data-qact="playall">▶ ${t('playAll')}</button></div>`;
-  const body=d?`${n!==1&&n!==9?`<div class="basm qr${S.q.col?' col':''}" dir="rtl">${BASM}</div>`:''}${d.map((v,k)=>ayahHTML(n,k+1,v,{extra:k2=>`<a class="sm" href="#hifz-${n}" data-hfrom="${k2}">${t('openH')}</a>`})).join('')}`:QD['e'+n]?`<div class="card lockmsg"><p>${t('loadErr')}</p><button class="btn" data-qact="retry">${t('retry')}</button></div>`:`<p class="muted" style="padding:30px 0">${t('loading')}</p>`;
+  const body=d?`${n!==1&&n!==9?`<div class="basm qr${S.q.col?' col':''}" dir="rtl">${QF(BASM)}</div>`:''}${d.map((v,k)=>ayahHTML(n,k+1,v,{extra:k2=>`<a class="sm" href="#hifz-${n}" data-hfrom="${k2}">${t('openH')}</a>`})).join('')}`:QD['e'+n]?`<div class="card lockmsg"><p>${t('loadErr')}</p><button class="btn" data-qact="retry">${t('retry')}</button></div>`:`<p class="muted" style="padding:30px 0">${t('loading')}</p>`;
   return `<section class="band hero sh"><div class="wrap"><a class="back" href="#quran" style="color:#fff">${back()} ${t('allSur')}</a>
   <div class="shead"><div><div class="ar sname">سورة ${m[1]}</div><h1>${esc(m[2])}</h1><p style="margin:4px 0 0;opacity:.85">${S.lang==='en'?esc(m[3])+' · ':''}${t('ayat',m[4])} · ${t(m[5]==='makkah'?'mecca':'madina')}</p></div>
   <a class="btn white" href="#hifz-${n}">${t('openH')}</a></div>${ctr}</div></section>
@@ -616,7 +626,7 @@ function testHTML(n,d,h){if(!h.test)h.test=newTest(n,d,h);const z=h.test;if(!z)r
   if(z.pos>=z.qs.length){const pct=Math.round(z.right/z.qs.length*100);return `<div class="card result"><span class="sm muted">${t('testDone')}</span><div class="score">${pct}%</div><p style="margin:0">${t('testRes',z.right,z.qs.length)}</p><button class="btn" data-qact="newtest">${t('newTest')}</button></div>`}
   const q=z.qs[z.pos];
   return `<div class="quiz"><div class="qtop"><span class="sm muted">${t('qNo',z.pos+1,z.qs.length)}</span><span class="pill go">${t('nCorr',z.right)}</span></div><div class="bar"><i style="width:${z.pos/z.qs.length*100}%"></i></div>
-  <div class="ay"><div class="qr col" dir="rtl" lang="ar">${d[q.k-1][0]} <span class="an">﴿${AD(q.k)}﴾</span></div></div><h3>${t('nextAy')}</h3>
+  <div class="ay"><div class="qr col" dir="rtl" lang="ar">${QF(d[q.k-1][0])} <span class="an">﴿${AD(q.k)}﴾</span></div></div><h3>${t('nextAy')}</h3>
   <div class="opts1">${q.opts.map((o,i)=>{let c='';if(z.pick!==null){if(o===q.k+1)c='right';else if(i===z.pick)c='wrong'}return `<button class="opt qopt ${c}" data-tpick="${i}" ${z.pick!==null?'disabled':''}><span class="qr" dir="rtl" lang="ar">${d[o-1][1]}</span></button>`}).join('')}</div>
   ${z.pick!==null?`<div class="why ${q.opts[z.pick]===q.k+1?'r':'w'}"><b>${q.opts[z.pick]===q.k+1?t('right2'):t('wrong2')}</b> ${t('testPick',q.k+1)}</div><div><button class="btn" data-qact="tnext">${z.pos===z.qs.length-1?t('seeRes'):t('nextQ')+' '+fwd()}</button></div>`:''}</div>`}
 function toggleKnow(n,k,force){const a=S.hifz[n]||(S.hifz[n]=[]);const i=a.indexOf(k),was=hDone(n);
