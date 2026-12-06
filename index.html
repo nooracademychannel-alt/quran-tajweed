@@ -330,11 +330,11 @@ td.ar.qr{font-size:25px;line-height:2.1;white-space:normal;color:#f5f7ff}
 <div id="app"><div class="wrap band"><p class="muted">Loading…</p></div></div>
 <nav class="tabbar" id="tabbar"></nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="ui.js?v=4"></script>
-<script src="ui2.js?v=4"></script>
-<script src="tj.js?v=4"></script>
-<script src="surahs.js?v=4"></script>
-<script src="certs.js?v=4"></script>
+<script src="ui.js?v=5"></script>
+<script src="ui2.js?v=5"></script>
+<script src="tj.js?v=5"></script>
+<script src="surahs.js?v=5"></script>
+<script src="certs.js?v=5"></script>
 <script>
 {
 const KEY='noor-quran-v1',PASS=80,MASTER=3,N=LEVELS.length;
@@ -507,7 +507,7 @@ const SM=n=>SURAHS[n-1];
 const sName=n=>S.lang==='ar'?'سورة '+SM(n)[1]:SM(n)[2];
 const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const TRI={en:2,so:3,fr:4};
-const RECS=[['Husary_128kbps','Maḥmūd Khalīl al-Ḥuṣarī','محمود خليل الحصري'],['Minshawy_Murattal_128kbps','Muḥammad Ṣiddīq al-Minshāwī','محمد صديق المنشاوي'],['Alafasy_128kbps','Mishārī al-ʿAfāsī','مشاري العفاسي'],['Abdul_Basit_Murattal_192kbps','ʿAbd al-Bāsiṭ ʿAbd aṣ-Ṣamad','عبد الباسط عبد الصمد'],['Ayman_Sowaid_64kbps','Ayman Suwayd','أيمن سويد'],['Ibrahim_Akhdar_32kbps','Ibrāhīm al-Akhḍar','إبراهيم الأخضر'],['Husary_Muallim_128kbps','al-Ḥuṣarī (teaching, with repetition)','الحصري (المعلّم)']];
+const RECS=[['Husary_128kbps','Maḥmūd Khalīl al-Ḥuṣarī','محمود خليل الحصري','128/ar.husary'],['Minshawy_Murattal_128kbps','Muḥammad Ṣiddīq al-Minshāwī','محمد صديق المنشاوي','128/ar.minshawi'],['Alafasy_128kbps','Mishārī al-ʿAfāsī','مشاري العفاسي','128/ar.alafasy'],['Abdul_Basit_Murattal_192kbps','ʿAbd al-Bāsiṭ ʿAbd aṣ-Ṣamad','عبد الباسط عبد الصمد','64/ar.abdulbasitmurattal'],['Ayman_Sowaid_64kbps','Ayman Suwayd','أيمن سويد','64/ar.aymanswoaid'],['Ibrahim_Akhdar_32kbps','Ibrāhīm al-Akhḍar','إبراهيم الأخضر','32/ar.ibrahimakhbar'],['Husary_Muallim_128kbps','al-Ḥuṣarī (teaching, with repetition)','الحصري (المعلّم)','128/ar.husary']];
 const RL=(en,ar,so,fr)=>({en,ar,so,fr});
 const RULES={madda_necessary:['#ff5b5b',RL('Madd lāzim · 6 counts','مد لازم · ٦ حركات','Madd lāzim · 6 xarako','Madd lāzim · 6 temps')],
  madda_obligatory:['#ff8a4c',RL('Madd muttaṣil · 4–5','مد واجب متصل · ٤–٥','Madd muttaṣil · 4–5','Madd muttaṣil · 4–5')],
@@ -530,14 +530,21 @@ const RULES={madda_necessary:['#ff5b5b',RL('Madd lāzim · 6 counts','مد لا�
 const legendHTML=()=>`<details class="legend-q"><summary>${t('legend')}</summary><p class="sm muted" style="margin:6px 0 10px">${t('tapRule')}</p><div class="lg">${Object.keys(RULES).filter(k=>!/mutaq|mutaj|slnt/.test(k)).map(k=>`<span><i style="background:${RULES[k][0]}"></i>${RULES[k][1][S.lang]}</span>`).join('')}</div></details>`;
 
 /* audio */
-const AU=new Audio();AU.preload='auto';let PL=null;
+const AU=new Audio();AU.preload='auto';AU.setAttribute('playsinline','');let PL=null,TRY=0,WD=null;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 const pad3=n=>String(n).padStart(3,'0');
-const aURL=(s,a)=>`https://everyayah.com/data/${S.q.rec}/${pad3(s)}${pad3(a)}.mp3`;
+const GA=(s,a)=>{let g=a;for(let i=0;i<s-1;i++)g+=SURAHS[i][4];return g};
+const recOf=()=>RECS.find(r=>r[0]===S.q.rec)||RECS[0];
+const aURL=(s,a)=>`https://everyayah.com/data/${recOf()[0]}/${pad3(s)}${pad3(a)}.mp3`;
+const aURL2=(s,a)=>`https://cdn.islamic.network/quran/audio/${recOf()[3]}/${GA(s,a)}.mp3`;
 function playList(s,list,rep,tag){PL={s,list,i:0,rep:rep||1,left:rep||1,tag};plSrc()}
-function plSrc(){const a=PL.list[PL.i];AU.src=a===0?aURL(1,1):aURL(PL.s,a);AU.play().catch(()=>{});mark()}
+function plSrc(alt){const a=PL.list[PL.i],s2=a===0?1:PL.s,a2=a===0?1:a;TRY=alt?1:0;AU.src=alt?aURL2(s2,a2):aURL(s2,a2);AU.load();
+  const p=AU.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError')toast(t('tapPlay'))});
+  clearTimeout(WD);WD=setTimeout(()=>{if(PL&&AU.currentTime===0&&!TRY)plSrc(true)},9000);mark()}
+AU.addEventListener('playing',()=>clearTimeout(WD));
 AU.addEventListener('ended',()=>{if(!PL)return;if(--PL.left>0){AU.currentTime=0;AU.play().catch(()=>{});return}PL.i++;PL.left=PL.rep;if(PL.i>=PL.list.length){PL=null;mark();return}plSrc()});
-AU.addEventListener('error',()=>{if(PL){toast(t('loadErr'));PL=null;mark()}});
-function stopPl(){AU.pause();PL=null;mark()}
+AU.addEventListener('error',()=>{if(!PL||!AU.getAttribute('src'))return;if(!TRY){plSrc(true);return}clearTimeout(WD);toast(t('loadErr'));PL=null;mark()});
+function stopPl(){clearTimeout(WD);AU.pause();PL=null;mark()}
 function mark(){document.querySelectorAll('.ay.playing').forEach(e=>e.classList.remove('playing'));
   document.querySelectorAll('[data-qact="playall"],[data-qact="hplay"]').forEach(b=>{b.innerHTML=PL?'■ '+t('stop'):'▶ '+t(b.dataset.qact==='hplay'?'play':'playAll')});
   document.querySelectorAll('[data-qact="pa"]').forEach(b=>b.classList.toggle('on',!!PL&&PL.list.length===1&&+b.dataset.a===PL.list[0]));

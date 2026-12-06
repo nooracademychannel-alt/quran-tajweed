@@ -1,6 +1,6 @@
 /* Noor Academy Qur'an app: strings added to / changed from the shared UI */
 Object.assign(UI.en,{
-back:"Back to the tajweed levels",fromMatn:"The rule in brief",cAr:"Qur'an",cMean:"Where",cNote:"What to notice",examples:"Examples from the Qur'an",
+tapPlay:"Tap ▶ again to start the sound.",back:"Back to the tajweed levels",fromMatn:"The rule in brief",cAr:"Qur'an",cMean:"Where",cNote:"What to notice",examples:"Examples from the Qur'an",
 finished:"You have finished all tajweed levels. Keep reviewing your cards.",allDoneTxt:"You have completed all tajweed levels. Your final certificate is ready.",tComplete:"Tajweed complete!",
 certB:"has studied all {0} levels of tajweed and passed every level test.",pathT:"Tajweed levels",
 tajweed:"Tajweed",quran:"Qur'an",hifz:"Ḥifẓ",secT:"Three ways to learn",secTj:"Learn the rules of tajweed in 12 levels, with flashcards and tests.",secQ:"Read all 114 sūrahs in tajweed colours and listen to great reciters.",secH:"Memorise with repeat, hidden words and tests. Earn a certificate for each sūrah.",
@@ -15,7 +15,7 @@ hifzStat:"āyāt memorised",surStat:"sūrahs memorised",hifzProg:"Ḥifẓ progr
 src:"Qur'an text and tajweed colours: Quran.com (Uthmani script, Ḥafṣ ʿan ʿĀṣim). Audio: EveryAyah.com. Translations: Saheeh International (English), Maḥmūd Muḥammad ʿAbduh (Somali), Muḥammad Ḥamīdullāh (French).",
 watch:"Noor Academy on YouTube",reviewBtn:"Daily review",testPick:"The next āyah is āyah {0}.",right2:"Correct!",wrong2:"Not this one.",markAll:"Mark range as memorised",qNo:"Question {0} of {1}",fullS:"Read the whole sūrah"});
 Object.assign(UI.ar,{
-back:"العودة إلى مستويات التجويد",fromMatn:"القاعدة باختصار",cAr:"الآية",cMean:"الموضع",cNote:"موضع الشاهد",examples:"أمثلة من القرآن",
+tapPlay:"اضغط ▶ مرة أخرى لتشغيل الصوت.",back:"العودة إلى مستويات التجويد",fromMatn:"القاعدة باختصار",cAr:"الآية",cMean:"الموضع",cNote:"موضع الشاهد",examples:"أمثلة من القرآن",
 finished:"أتممتَ جميع مستويات التجويد. واصل مراجعة البطاقات.",allDoneTxt:"أتممتَ جميع مستويات التجويد، وشهادتك النهائية جاهزة.",tComplete:"أتممتَ التجويد!",
 certB:"قد درس جميع مستويات التجويد ({0} مستوى) واجتاز اختبار كل مستوى.",pathT:"مستويات التجويد",
 tajweed:"التجويد",quran:"المصحف",hifz:"الحفظ",secT:"ثلاثة أقسام للتعلم",secTj:"تعلّم أحكام التجويد في ١٢ مستوى مع البطاقات والاختبارات.",secQ:"اقرأ السور الـ١١٤ بألوان التجويد واستمع إلى كبار القراء.",secH:"احفظ بالتكرار وإخفاء الكلمات والاختبار، واحصل على شهادة لكل سورة.",
@@ -30,7 +30,7 @@ hifzStat:"آية محفوظة",surStat:"سورة محفوظة",hifzProg:"تقد�
 src:"نص القرآن وألوان التجويد: Quran.com (الرسم العثماني، رواية حفص عن عاصم). التلاوات: EveryAyah.com. الترجمات: صحيح إنترناشونال، محمود محمد عبده، محمد حميد الله.",
 watch:"أكاديمية نور على يوتيوب",reviewBtn:"المراجعة اليومية",testPick:"الآية التالية هي الآية {0}.",right2:"صحيح!",wrong2:"ليست هذه.",markAll:"علّم النطاق كمحفوظ",qNo:"السؤال {0} من {1}",fullS:"اقرأ السورة كاملة"});
 Object.assign(UI.so,{
-back:"Ku noqo heerarka tajwiidka",fromMatn:"Xeerka oo kooban",cAr:"Aayadda",cMean:"Meesha",cNote:"Waxa la fiiriyo",examples:"Tusaalooyin Qur'aanka ah",
+tapPlay:"Mar kale taabo ▶ si codku u bilaabo.",back:"Ku noqo heerarka tajwiidka",fromMatn:"Xeerka oo kooban",cAr:"Aayadda",cMean:"Meesha",cNote:"Waxa la fiiriyo",examples:"Tusaalooyin Qur'aanka ah",
 finished:"Waad dhammaysay dhammaan heerarka tajwiidka. Sii wad dib-u-eegista kaararka.",allDoneTxt:"Waad dhammaysay dhammaan heerarka tajwiidka. Shahaadadaada kama dambaysta ah waa diyaar.",tComplete:"Tajwiidka waa dhammaaday!",
 certB:"uu bartay dhammaan {0}-ka heer ee tajwiidka oo uu ku gudbay imtixaan kasta.",pathT:"Heerarka tajwiidka",
 tajweed:"Tajwiid",quran:"Qur'aan",hifz:"Xifdi",secT:"Saddex qaybood oo waxbarasho",secTj:"Baro xeerarka tajwiidka 12 heer, kaarar iyo imtixaanno.",secQ:"Akhri 114-ka suuradood midabada tajwiidka, dhegayso qaariyo waaweyn.",secH:"Ku xifdi ku celcelin, erayo qarsoon iyo imtixaan. Suurad kasta shahaado ku hel.",
@@ -45,7 +45,7 @@ hifzStat:"aayadood la xifdiyay",surStat:"suuradood la xifdiyay",hifzProg:"Horuma
 src:"Qoraalka Qur'aanka iyo midabada tajwiidka: Quran.com (far Cusmaani, Ḥafṣ ʿan ʿĀṣim). Codka: EveryAyah.com. Turjumaadaha: Saheeh International, Maḥmūd Muḥammad ʿAbduh (Soomaali), Muḥammad Ḥamīdullāh.",
 watch:"Noor Academy YouTube-ka",reviewBtn:"Dib-u-eegis maalinle",testPick:"Aayadda xigta waa aayadda {0}.",right2:"Sax!",wrong2:"Kani maaha.",markAll:"Calaamadee inta la doortay",qNo:"Su'aal {0} ka mid ah {1}",fullS:"Akhri suuradda oo dhan"});
 Object.assign(UI.fr,{
-back:"Retour aux niveaux de tajwid",fromMatn:"La règle en bref",cAr:"Verset",cMean:"Référence",cNote:"À remarquer",examples:"Exemples du Coran",
+tapPlay:"Appuyez encore sur ▶ pour lancer le son.",back:"Retour aux niveaux de tajwid",fromMatn:"La règle en bref",cAr:"Verset",cMean:"Référence",cNote:"À remarquer",examples:"Exemples du Coran",
 finished:"Tu as terminé tous les niveaux de tajwid. Continue à réviser tes cartes.",allDoneTxt:"Tu as terminé tous les niveaux de tajwid. Ton certificat final est prêt.",tComplete:"Tajwid terminé !",
 certB:"a étudié les {0} niveaux de tajwid et réussi chaque test.",pathT:"Niveaux de tajwid",
 tajweed:"Tajwid",quran:"Coran",hifz:"Ḥifẓ",secT:"Trois façons d'apprendre",secTj:"Apprends les règles du tajwid en 12 niveaux, avec cartes et tests.",secQ:"Lis les 114 sourates en couleurs de tajwid et écoute de grands récitants.",secH:"Mémorise avec répétition, mots cachés et tests. Un certificat par sourate.",
