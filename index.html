@@ -330,11 +330,11 @@ td.ar.qr{font-size:25px;line-height:2.1;white-space:normal;color:#f5f7ff}
 <div id="app"><div class="wrap band"><p class="muted">Loading…</p></div></div>
 <nav class="tabbar" id="tabbar"></nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="ui.js?v=3"></script>
-<script src="ui2.js?v=3"></script>
-<script src="tj.js?v=3"></script>
-<script src="surahs.js?v=3"></script>
-<script src="certs.js?v=3"></script>
+<script src="ui.js?v=4"></script>
+<script src="ui2.js?v=4"></script>
+<script src="tj.js?v=4"></script>
+<script src="surahs.js?v=4"></script>
+<script src="certs.js?v=4"></script>
 <script>
 {
 const KEY='noor-quran-v1',PASS=80,MASTER=3,N=LEVELS.length;
@@ -507,7 +507,7 @@ const SM=n=>SURAHS[n-1];
 const sName=n=>S.lang==='ar'?'سورة '+SM(n)[1]:SM(n)[2];
 const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const TRI={en:2,so:3,fr:4};
-const RECS=[['Husary_128kbps','Maḥmūd Khalīl al-Ḥuṣarī','محمود خليل الحصري'],['Minshawy_Murattal_128kbps','Muḥammad Ṣiddīq al-Minshāwī','محمد صديق المنشاوي'],['Alafasy_128kbps','Mishārī al-ʿAfāsī','مشاري العفاسي'],['Abdul_Basit_Murattal_192kbps','ʿAbd al-Bāsiṭ ʿAbd aṣ-Ṣamad','عبد الباسط عبد الصمد'],['Husary_Muallim_128kbps','al-Ḥuṣarī (teaching, with repetition)','الحصري (المعلّم)']];
+const RECS=[['Husary_128kbps','Maḥmūd Khalīl al-Ḥuṣarī','محمود خليل الحصري'],['Minshawy_Murattal_128kbps','Muḥammad Ṣiddīq al-Minshāwī','محمد صديق المنشاوي'],['Alafasy_128kbps','Mishārī al-ʿAfāsī','مشاري العفاسي'],['Abdul_Basit_Murattal_192kbps','ʿAbd al-Bāsiṭ ʿAbd aṣ-Ṣamad','عبد الباسط عبد الصمد'],['Ayman_Sowaid_64kbps','Ayman Suwayd','أيمن سويد'],['Ibrahim_Akhdar_32kbps','Ibrāhīm al-Akhḍar','إبراهيم الأخضر'],['Husary_Muallim_128kbps','al-Ḥuṣarī (teaching, with repetition)','الحصري (المعلّم)']];
 const RL=(en,ar,so,fr)=>({en,ar,so,fr});
 const RULES={madda_necessary:['#ff5b5b',RL('Madd lāzim · 6 counts','مد لازم · ٦ حركات','Madd lāzim · 6 xarako','Madd lāzim · 6 temps')],
  madda_obligatory:['#ff8a4c',RL('Madd muttaṣil · 4–5','مد واجب متصل · ٤–٥','Madd muttaṣil · 4–5','Madd muttaṣil · 4–5')],
