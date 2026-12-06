@@ -330,11 +330,11 @@ td.ar.qr{font-size:25px;line-height:2.1;white-space:normal;color:#f5f7ff}
 <div id="app"><div class="wrap band"><p class="muted">Loading…</p></div></div>
 <nav class="tabbar" id="tabbar"></nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="ui.js?v=6"></script>
-<script src="ui2.js?v=6"></script>
-<script src="tj.js?v=6"></script>
-<script src="surahs.js?v=6"></script>
-<script src="certs.js?v=6"></script>
+<script src="ui.js?v=7"></script>
+<script src="ui2.js?v=7"></script>
+<script src="tj.js?v=7"></script>
+<script src="surahs.js?v=7"></script>
+<script src="certs.js?v=7"></script>
 <script>
 {
 const KEY='noor-quran-v1',PASS=80,MASTER=3,N=LEVELS.length;
@@ -536,7 +536,7 @@ const MK=/[ً-ٰٟۖ-ۜ۟-۪ۤۧۨ-ۭ]/;
 const DUAL='بتثجحخسشصضطظعغفقكلمنهيئىـڤکگی',RJ=DUAL+'اأإآٱٲٳدذرزوؤة';
 function QF(h){if(!WK||!h||h.indexOf('<')<0)return h;const tk=h.split(/(<[^>]*>)/);const tx=[];tk.forEach((x,i)=>{if(x&&x[0]!=='<')tx.push(i)});
   for(let j=1;j<tx.length;j++){const i=tx[j],p=tx[j-1];let m=0;while(m<tk[i].length&&MK.test(tk[i][m]))m++;if(m&&!/\s$/.test(tk[p])){tk[p]+=tk[i].slice(0,m);tk[i]=tk[i].slice(m)}}
-  for(let j=1;j<tx.length;j++){const i=tx[j],p=tx[j-1];if(!tk[i]||!tk[p])continue;let k=tk[p].length-1;while(k>=0&&(MK.test(tk[p][k])||tk[p][k]==='‍'))k--;
+  const ne=tx.filter(i=>tk[i]);for(let j=1;j<ne.length;j++){const i=ne[j],p=ne[j-1];let k=tk[p].length-1;while(k>=0&&(MK.test(tk[p][k])||tk[p][k]==='‍'))k--;
     const a=k>=0?tk[p][k]:'',b=tk[i][0];if(a&&DUAL.includes(a)&&RJ.includes(b)){tk[p]+='‍';tk[i]='‍'+tk[i]}}
   return tk.join('')}
 /* audio */
