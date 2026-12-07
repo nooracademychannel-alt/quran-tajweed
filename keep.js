@@ -14,9 +14,9 @@
     ar: { bar: '💾 احفظ تقدّمي', title: 'احفظ تقدّمي', p1: 'تقدّمك محفوظ على هذا الهاتف وفي هذا المتصفّح فقط. حتى لا تفقده، احتفظ بهذا الرمز أو أرسله لنفسك (واتساب، بريد).', copy: 'انسخ الرمز', share: 'أرسله لنفسي', copied: 'تم النسخ ✓', p2: 'عندك رمز سابق؟ الصقه هنا لاستعادة تقدّمك:', restore: 'استعادة', bad: 'هذا الرمز لا يعمل. تأكّد أنك نسخته كاملًا.', sure: 'سيستبدل هذا التقدّمَ الموجود على الهاتف بتقدّم الرمز. هل أنت متأكد؟', done: 'عاد تقدّمك ✓', close: 'إغلاق', none: 'لا يوجد تقدّم محفوظ بعد.', inapp: 'أنت داخل متصفّح تطبيق آخر، وقد يضيع تقدّمك. افتح الصفحة في Chrome أو Safari.', open: 'افتح في المتصفّح', copyLink: 'انسخ الرابط', later: 'ليس الآن', link: 'رابط الاستعادة', from: 'تقدّم أكاديمية نور' }
   };
   function lang() {
-    var l = null;
-    try { var ks = keys(); for (var i = 0; i < ks.length && !l; i++) { var o = JSON.parse(localStorage.getItem(ks[i]) || '{}'); if (o && o.lang) l = o.lang; } } catch (e) {}
-    l = l || document.documentElement.lang || 'en';
+    var l = (document.documentElement.lang || '').slice(0, 2);   // the app sets <html lang> to its current language
+    if (!TX[l]) { l = null; try { var ks = keys(); for (var i = 0; i < ks.length && !l; i++) { var o = JSON.parse(localStorage.getItem(ks[i]) || '{}'); if (o && o.lang) l = o.lang; } } catch (e) {} }
+    l = l || 'en';
     return TX[l] ? l : 'en';
   }
   function t(k) { return TX[lang()][k]; }
