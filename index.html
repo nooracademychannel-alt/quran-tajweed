@@ -331,11 +331,11 @@ td.ar.qr{font-size:25px;line-height:2.1;white-space:normal;color:#f5f7ff}
 <div id="app"><div class="wrap band"><p class="muted">Loading…</p></div></div>
 <nav class="tabbar" id="tabbar"></nav>
 <div class="toast" id="toast" role="status"></div>
-<script src="ui.js?v=9"></script>
-<script src="ui2.js?v=9"></script>
-<script src="tj.js?v=9"></script>
-<script src="surahs.js?v=9"></script>
-<script src="certs.js?v=9"></script>
+<script src="ui.js?v=10"></script>
+<script src="ui2.js?v=10"></script>
+<script src="tj.js?v=10"></script>
+<script src="surahs.js?v=10"></script>
+<script src="certs.js?v=10"></script>
 <script>
 {
 const KEY='noor-quran-v1',PASS=80,MASTER=3,N=LEVELS.length;
@@ -401,7 +401,7 @@ function ring(v,max){const p=Math.min(1,v/max),r=40,c=2*Math.PI*r;
 function weekChart(){const ds=[...Array(7)].map((_,i)=>dayAgo(6-i)),vals=ds.map(d=>xpOn(dkey(d)));const max=Math.max(S.goal*1.25,...vals,10);
   let fmt;try{fmt=new Intl.DateTimeFormat(LOC[S.lang],{weekday:'short'})}catch(e){fmt=new Intl.DateTimeFormat('en',{weekday:'short'})}
   return `<div class="bars"><div class="goal" style="bottom:${S.goal/max*100}%"><span>${t('goal',S.goal)}</span></div>${vals.map((v,i)=>`<div class="c${i===6?' t':''}"><small>${v||''}</small><i style="height:${v/max*100}%"></i></div>`).join('')}</div>
-  <div class="days">${ds.map((d,i)=>`<span class="${i===6?'t':''}">${i===6?t('today'):esc(fmt.format(d))}</span>`).join('')}</div>`}
+  <div class="days">${ds.map((d,i)=>`<span class="${i===6?'t':''}">${i===6?t('today'):esc(S.lang==='so'?['Axad','Isniin','Talaado','Arbaco','Khamiis','Jimce','Sabti'][d.getDay()]:fmt.format(d))}</span>`).join('')}</div>`}
 function medal(i,big){const p=passed(i);return `<span class="medal${big?' big':''}"><span>${p?ic('check',big?34:22):i+1}</span></span>`}
 function nav(){const r=route().v,cur={level:'tajweed',review:'tajweed',surah:'quran',hifzs:'hifz'}[r]||r;const items=[['path','home'],['tajweed','book'],['quran','quran'],['hifz','head'],['progress','chart']];
   const h=items.map(([k,n])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(n)}<span>${t(k)}</span></a>`).join('');$('#topnav').innerHTML=h;$('#tabbar').innerHTML=h}
