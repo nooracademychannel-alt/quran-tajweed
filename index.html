@@ -264,6 +264,7 @@ td.ar{font-size:23px;color:color-mix(in srgb,var(--c) 45%,#fff);text-align:right
  .medal.big{display:none}
 }
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 14px;white-space:normal;text-align:start}.stack td.ar{text-align:right}}
+.sup{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid color-mix(in srgb,var(--gold) 45%,var(--line))}.sup-ic{font-size:30px;width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:18px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}.sup-tx{flex:1;min-width:220px}.sup-tx h3{margin:0 0 4px}.sup-tx p{margin:0 0 4px;color:var(--muted)}.sup-tx small{color:var(--gold);font-weight:600}
 
 /* ---- Qur'an app ---- */
 .qr{font-family:"Amiri Quran","Amiri",serif;direction:rtl;font-size:clamp(25px,4.2vw,33px);line-height:2.25;color:#f5f7ff;text-align:right;word-spacing:2px}
@@ -405,6 +406,14 @@ function medal(i,big){const p=passed(i);return `<span class="medal${big?' big':'
 function nav(){const r=route().v,cur={level:'tajweed',review:'tajweed',surah:'quran',hifzs:'hifz'}[r]||r;const items=[['path','home'],['tajweed','book'],['quran','quran'],['hifz','head'],['progress','chart']];
   const h=items.map(([k,n])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(n)}<span>${t(k)}</span></a>`).join('');$('#topnav').innerHTML=h;$('#tabbar').innerHTML=h}
 
+/* support */
+const SUPPORT='https://www.paypal.com/ncp/payment/WK5HG42TYSCLJ';
+const SUPT={en:['Support Noor Academy','These apps are free for everyone. If they help you, you can support our work with a one-time gift of £5.','Support with £5','May Allah reward you'],
+ar:['ادعم أكاديمية نور','هذه التطبيقات مجانية للجميع. إن نفعتك فيمكنك دعم عملنا بهدية لمرة واحدة قدرها ٥ جنيهات.','ادعمنا بـ £5','جزاكم الله خيرًا'],
+so:['Taageer Noor Academy','Barnaamijyadan waa bilaash qof walba. Haddii ay ku caawiyeen, waxaad ku taageeri kartaa shaqadeenna hadiyad hal mar ah oo £5 ah.','Ku taageer £5','Allaha idin abaal mariyo'],
+fr:['Soutenir Noor Academy','Ces applications sont gratuites pour tous. Si elles vous aident, vous pouvez soutenir notre travail par un don unique de 5 £.','Soutenir avec 5 £','Qu’Allah vous récompense']};
+function supportCard(){if(!SUPPORT)return '';const x=SUPT[S.lang]||SUPT.en;return `<div class="card sup"><div class="sup-ic">❤</div><div class="sup-tx"><h3>${x[0]}</h3><p>${x[1]}</p><small>${x[3]}</small></div><a class="btn" style="--c:var(--gold)" href="${SUPPORT}" target="_blank" rel="noopener">${x[2]}</a></div>`}
+
 /* views */
 function tile(i){const L=lv(i),u=unlocked(i),p=passed(i),q=S.quiz[i];
   const chip=p?`<span class="pill ok">${t('passedP',q.best)}</span>`:u?`<span class="pill go">${readCount(i)?t('inProg'):t('open')}</span>`:`<span class="pill lk">${t('locked')}</span>`;
@@ -486,6 +495,7 @@ function viewProgress(){const ds=[...Array(28)].map((_,i)=>dayAgo(27-i)),tot=LEV
   <section class="band"><div class="wrap stack-g">
   ${CERT.section()}
   ${hifzCard()}
+  ${supportCard()}
   <div class="two"><div class="card week"><h3>${t('last7')}</h3>${weekChart()}</div>
   <div class="card" style="display:grid;gap:12px;align-content:start"><h3>${t('last4')}</h3><div class="heat">${ds.map((d,i)=>`<i class="${i===27?'t':''}" style="background:${shade(xpOn(dkey(d)))}" title="${dkey(d)}: ${xpOn(dkey(d))} XP"></i>`).join('')}</div><div class="legend">${t('less')} <i style="background:var(--soft)"></i><i style="background:${shade(S.goal*.2)}"></i><i style="background:${shade(S.goal*.6)}"></i><i style="background:${shade(S.goal)}"></i> ${t('met')}</div></div></div>
   <div class="card"><h3 style="margin-bottom:10px">${t('levels')}</h3><div class="tablewrap" style="border:0"><table class="lvtable"><thead><tr><th>${t('colLv')}</th><th>${t('colL')}</th><th>${t('colC')}</th><th>${t('colQ')}</th></tr></thead><tbody>${LEVELS.map((_,i)=>{const L=lv(i),q=S.quiz[i];return `<tr><td><span class="sw" style="background:${COL[i]}"></span><b>${i+1}.</b> ${esc(L.en)}</td><td>${readCount(i)}/${L.lessons.length}</td><td>${mastered(i)}/${L.cards.length}</td><td>${q?`${q.best}%${q.passed?' ✓':''}`:unlocked(i)?t('notTaken'):t('locked')}</td></tr>`}).join('')}</tbody></table></div></div>
