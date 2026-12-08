@@ -264,7 +264,8 @@ td.ar{font-size:23px;color:color-mix(in srgb,var(--c) 45%,#fff);text-align:right
  .medal.big{display:none}
 }
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 14px;white-space:normal;text-align:start}.stack td.ar{text-align:right}}
-.sup{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid color-mix(in srgb,var(--gold) 45%,var(--line))}.sup-ic{font-size:30px;width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:18px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}.sup-tx{flex:1;min-width:220px}.sup-tx h3{margin:0 0 4px}.sup-tx p{margin:0 0 4px;color:var(--muted)}.sup-tx small{color:var(--gold);font-weight:600}
+.sup{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid color-mix(in srgb,var(--gold) 45%,var(--line))}.sup-ic{font-size:30px;width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:18px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}.sup-tx{flex:1;min-width:220px}.sup-tx h3{margin:0 0 4px}.sup-tx p{margin:0 0 4px;color:var(--muted)}.yt{border-color:color-mix(in srgb,#ff3355 45%,var(--line))}
+.sup-tx small{color:var(--gold);font-weight:600}
 
 /* ---- Qur'an app ---- */
 .qr{font-family:"Amiri Quran","Amiri",serif;direction:rtl;font-size:clamp(25px,4.2vw,33px);line-height:2.25;color:#f5f7ff;text-align:right;word-spacing:2px}
@@ -407,11 +408,14 @@ function nav(){const r=route().v,cur={level:'tajweed',review:'tajweed',surah:'qu
   const h=items.map(([k,n])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(n)}<span>${t(k)}</span></a>`).join('');$('#topnav').innerHTML=h;$('#tabbar').innerHTML=h}
 
 /* support */
+const YT='https://www.youtube.com/channel/UCB8PP97CE9jc82782WshZMA?sub_confirmation=1';
+const YTT={en:['Subscribe to Noor Academy on YouTube','Watch our lessons on YouTube. Subscribe and turn on the bell so you never miss a new lesson.','Subscribe'],so:['Ku biir Noor Academy ee YouTube-ka','Casharradayada ka daawo YouTube. Subscribe garee oo gambaleelka 🔔 shid si aanad cashar cusub u seegin.','Subscribe'],ar:['اشترك في قناة أكاديمية نور على يوتيوب','شاهد دروسنا على يوتيوب. اشترك وفعّل الجرس 🔔 حتى لا يفوتك درس جديد.','اشترك'],fr:['Abonnez-vous à Noor Academy sur YouTube','Regardez nos cours sur YouTube. Abonnez-vous et activez la cloche 🔔 pour ne manquer aucune nouvelle leçon.',"S'abonner"]};
 const SUPPORT='https://www.paypal.com/ncp/payment/WK5HG42TYSCLJ';
 const SUPT={en:['Support Noor Academy','These apps are free for everyone. If they help you, you can support our work with a one-time gift of £5.','Support with £5','May Allah reward you'],
 ar:['ادعم أكاديمية نور','هذه التطبيقات مجانية للجميع. إن نفعتك فيمكنك دعم عملنا بهدية لمرة واحدة قدرها ٥ جنيهات.','ادعمنا بـ £5','جزاكم الله خيرًا'],
 so:['Taageer Noor Academy','Barnaamijyadan waa bilaash qof walba. Haddii ay ku caawiyeen, waxaad ku taageeri kartaa shaqadeenna hadiyad hal mar ah oo £5 ah.','Ku taageer £5','Allaha idin abaal mariyo'],
 fr:['Soutenir Noor Academy','Ces applications sont gratuites pour tous. Si elles vous aident, vous pouvez soutenir notre travail par un don unique de 5 £.','Soutenir avec 5 £','Qu’Allah vous récompense']};
+function ytCard(){const x=YTT[S.lang]||YTT.en;return `<div class="card sup yt"><div class="sup-ic" style="background:#ff00331f;color:#ff3355">▶</div><div class="sup-tx"><h3>${x[0]}</h3><p>${x[1]}</p></div><a class="btn" style="--c:#e00b2f" href="${YT}" target="_blank" rel="noopener">▶ ${x[2]}</a></div>`}
 function supportCard(){if(!SUPPORT)return '';const x=SUPT[S.lang]||SUPT.en;return `<div class="card sup"><div class="sup-ic">❤</div><div class="sup-tx"><h3>${x[0]}</h3><p>${x[1]}</p><small>${x[3]}</small></div><a class="btn" style="--c:var(--gold)" href="${SUPPORT}" target="_blank" rel="noopener">${x[2]}</a></div>`}
 
 /* views */
@@ -495,7 +499,7 @@ function viewProgress(){const ds=[...Array(28)].map((_,i)=>dayAgo(27-i)),tot=LEV
   <section class="band"><div class="wrap stack-g">
   ${CERT.section()}
   ${hifzCard()}
-  ${supportCard()}
+  ${supportCard()}${ytCard()}
   <div class="two"><div class="card week"><h3>${t('last7')}</h3>${weekChart()}</div>
   <div class="card" style="display:grid;gap:12px;align-content:start"><h3>${t('last4')}</h3><div class="heat">${ds.map((d,i)=>`<i class="${i===27?'t':''}" style="background:${shade(xpOn(dkey(d)))}" title="${dkey(d)}: ${xpOn(dkey(d))} XP"></i>`).join('')}</div><div class="legend">${t('less')} <i style="background:var(--soft)"></i><i style="background:${shade(S.goal*.2)}"></i><i style="background:${shade(S.goal*.6)}"></i><i style="background:${shade(S.goal)}"></i> ${t('met')}</div></div></div>
   <div class="card"><h3 style="margin-bottom:10px">${t('levels')}</h3><div class="tablewrap" style="border:0"><table class="lvtable"><thead><tr><th>${t('colLv')}</th><th>${t('colL')}</th><th>${t('colC')}</th><th>${t('colQ')}</th></tr></thead><tbody>${LEVELS.map((_,i)=>{const L=lv(i),q=S.quiz[i];return `<tr><td><span class="sw" style="background:${COL[i]}"></span><b>${i+1}.</b> ${esc(L.en)}</td><td>${readCount(i)}/${L.lessons.length}</td><td>${mastered(i)}/${L.cards.length}</td><td>${q?`${q.best}%${q.passed?' ✓':''}`:unlocked(i)?t('notTaken'):t('locked')}</td></tr>`}).join('')}</tbody></table></div></div>
@@ -690,7 +694,7 @@ function viewHome(){const c=current(),L=lv(c),tx=xpOn(today()),np=npassed();
    ${secCard('#0f766e','📖',t('tajweed'),t('secTj'),'#tajweed',allDone()?t('revisit'):t('goTj',c+1),`<div class="bar"><i style="width:${np/N*100}%"></i></div>`)}
    ${secCard('#1f3a68','🎨',t('qT'),t('secQ'),S.q.last?'#surah-'+S.q.last:'#quran',S.q.last?t('contQ',esc(sName(S.q.last))):t('startQ'))}
    ${secCard('#9f1239','🎧',t('hT'),t('secH'),hn?'#hifz-'+hn:'#hifz',hn?t('hifzNow',esc(sName(hn))):t('startH'),hn?`<div class="hprog">${hBar(hn)}</div>`:'')}
-  </div><p style="margin-top:18px"><a class="sm" href="https://www.youtube.com/channel/UCB8PP97CE9jc82782WshZMA" target="_blank" rel="noopener">▶ ${t('watch')}</a></p></div></section>`}
+  </div><div style="margin-top:18px">${ytCard()}</div></div></section>`}
 function viewTajweed(){const np=npassed();
   return `<section class="band hero"><div class="wrap"><h1>${t('pathT')}</h1><p style="margin:8px 0 0;opacity:.9;max-width:62ch">${t('pathS',PASS)}</p><div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn white" href="#level-${current()+1}">${allDone()?t('revisit'):readCount(current())?t('cont',current()+1):t('start',current()+1)} ${fwd()}</a><a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)" href="#review">${t('reviewBtn')}</a></div></div></section>
   <section class="band"><div class="wrap"><div class="sec-h"><div></div><span class="pill ok">${ic('star',16)} ${t('nDone',np,N)}</span></div>
