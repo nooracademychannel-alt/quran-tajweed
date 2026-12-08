@@ -60,6 +60,7 @@ header .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
 .langbox select{border:0;background:transparent;font-weight:600;color:var(--ink);min-height:40px;padding-inline-end:4px}
 .sync{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}.sync.cloud{background:var(--ok)}
 .tabbar{display:none}
+.cr{text-align:center;color:var(--muted);font-size:13px;padding:18px 16px 26px;border-top:1px solid var(--line)}
 /* bands */
 .band{padding-block:clamp(24px,4vw,44px)}
 .hero{background:var(--pat),linear-gradient(130deg,var(--b1),var(--b2));color:#fff;border-bottom:4px solid var(--gold)}
@@ -253,7 +254,7 @@ td.ar{font-size:23px;color:color-mix(in srgb,var(--c) 45%,#fff);text-align:right
  .tabbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
  .tabbar a{flex:1;display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:500;padding:6px 0;border-radius:12px;min-height:52px}
  .tabbar a.on{color:var(--acc);background:var(--soft)}
- #app{padding-bottom:84px}
+ #app{padding-bottom:20px}.cr{padding-bottom:100px}
  .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
  .brand div span{display:none}
  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -330,6 +331,7 @@ td.ar.qr{font-size:25px;line-height:2.1;white-space:normal;color:#f5f7ff}
   <span class="sync" id="sync" title="Saved on this device"></span>
 </div></header>
 <div id="app"><div class="wrap band"><p class="muted">Loading…</p></div></div>
+<footer class="cr">© 2026 Noor Academy · nooracademychannel.com</footer>
 <nav class="tabbar" id="tabbar"></nav>
 <div class="toast" id="toast" role="status"></div>
 <script src="ui.js?v=10"></script>
