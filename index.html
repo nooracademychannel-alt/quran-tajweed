@@ -341,7 +341,7 @@ td.ar.qr{font-size:25px;line-height:2.1;white-space:normal;color:#f5f7ff}
 <script src="certs.js?v=10"></script>
 <script>
 {
-const KEY='noor-quran-v1',PASS=80,MASTER=3,N=LEVELS.length;
+const KEY='noor-quran-v1',PASS=70,MASTER=3,N=LEVELS.length;
 const COL=['#1f3a68','#0f766e','#9f1239','#6d28d9','#c2410c','#15803d','#0e7490','#a21caf','#b45309','#4338ca','#be123c','#0284c7'];
 const LOC={en:'en',ar:'ar',fr:'fr',so:'so'};
 const $=s=>document.querySelector(s);
@@ -381,7 +381,7 @@ function addXP(n,kind){const k=today();const d=S.days[k]||(S.days[k]={xp:0,l:0,q
 const xpOn=k=>(S.days[k]&&S.days[k].xp)||0;
 const totalXP=()=>Object.values(S.days).reduce((a,d)=>a+d.xp,0);
 function streak(){let n=0,i=xpOn(today())>0?0:1;while(xpOn(dkey(dayAgo(i)))>0){n++;i++}return n}
-const passed=i=>!!(S.quiz[i]&&S.quiz[i].passed);
+const passed=i=>!!(S.quiz[i]&&(S.quiz[i].passed||S.quiz[i].best>=PASS));
 const unlocked=i=>i===0||passed(i-1);
 const readCount=i=>LEVELS[i].lessons.filter((_,j)=>S.read[i+'-'+j]).length;
 const allRead=i=>readCount(i)===LEVELS[i].lessons.length;
@@ -504,7 +504,7 @@ function viewProgress(){const ds=[...Array(28)].map((_,i)=>dayAgo(27-i)),tot=LEV
   ${supportCard()}${ytCard()}
   <div class="two"><div class="card week"><h3>${t('last7')}</h3>${weekChart()}</div>
   <div class="card" style="display:grid;gap:12px;align-content:start"><h3>${t('last4')}</h3><div class="heat">${ds.map((d,i)=>`<i class="${i===27?'t':''}" style="background:${shade(xpOn(dkey(d)))}" title="${dkey(d)}: ${xpOn(dkey(d))} XP"></i>`).join('')}</div><div class="legend">${t('less')} <i style="background:var(--soft)"></i><i style="background:${shade(S.goal*.2)}"></i><i style="background:${shade(S.goal*.6)}"></i><i style="background:${shade(S.goal)}"></i> ${t('met')}</div></div></div>
-  <div class="card"><h3 style="margin-bottom:10px">${t('levels')}</h3><div class="tablewrap" style="border:0"><table class="lvtable"><thead><tr><th>${t('colLv')}</th><th>${t('colL')}</th><th>${t('colC')}</th><th>${t('colQ')}</th></tr></thead><tbody>${LEVELS.map((_,i)=>{const L=lv(i),q=S.quiz[i];return `<tr><td><span class="sw" style="background:${COL[i]}"></span><b>${i+1}.</b> ${esc(L.en)}</td><td>${readCount(i)}/${L.lessons.length}</td><td>${mastered(i)}/${L.cards.length}</td><td>${q?`${q.best}%${q.passed?' ✓':''}`:unlocked(i)?t('notTaken'):t('locked')}</td></tr>`}).join('')}</tbody></table></div></div>
+  <div class="card"><h3 style="margin-bottom:10px">${t('levels')}</h3><div class="tablewrap" style="border:0"><table class="lvtable"><thead><tr><th>${t('colLv')}</th><th>${t('colL')}</th><th>${t('colC')}</th><th>${t('colQ')}</th></tr></thead><tbody>${LEVELS.map((_,i)=>{const L=lv(i),q=S.quiz[i];return `<tr><td><span class="sw" style="background:${COL[i]}"></span><b>${i+1}.</b> ${esc(L.en)}</td><td>${readCount(i)}/${L.lessons.length}</td><td>${mastered(i)}/${L.cards.length}</td><td>${q?`${q.best}%${passed(i)?' ✓':''}`:unlocked(i)?t('notTaken'):t('locked')}</td></tr>`}).join('')}</tbody></table></div></div>
   <div class="card" style="display:grid;gap:16px"><h3>${t('settings')}</h3>
    <form class="namebox" id="nameform"><label class="sm muted" for="nm" style="flex-basis:100%">${t('nameL')}</label><input type="text" id="nm" maxlength="40" value="${esc(S.name)}" autocomplete="name"><button class="btn">${t('save')}</button></form>
    <div class="namebox"><label class="sm muted" for="goal" style="flex-basis:100%">${t('goalL')}</label><select class="full" id="goal">${[20,40,60,100].map(g=>`<option value="${g}" ${S.goal===g?'selected':''}>${t('g'+g)}</option>`).join('')}</select></div>
