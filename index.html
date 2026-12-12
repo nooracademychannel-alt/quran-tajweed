@@ -337,6 +337,7 @@ td.ar.qr{font-size:25px;line-height:2.1;white-space:normal;color:#f5f7ff}
 <script src="ui.js?v=10"></script>
 <script src="ui2.js?v=11"></script>
 <script src="tj.js?v=11"></script>
+<script src="sifaat.js?v=3"></script>
 <script src="surahs.js?v=10"></script>
 <script src="certs.js?v=10"></script>
 <script>
@@ -406,7 +407,7 @@ function weekChart(){const ds=[...Array(7)].map((_,i)=>dayAgo(6-i)),vals=ds.map(
   return `<div class="bars"><div class="goal" style="bottom:${S.goal/max*100}%"><span>${t('goal',S.goal)}</span></div>${vals.map((v,i)=>`<div class="c${i===6?' t':''}"><small>${v||''}</small><i style="height:${v/max*100}%"></i></div>`).join('')}</div>
   <div class="days">${ds.map((d,i)=>`<span class="${i===6?'t':''}">${i===6?t('today'):esc(S.lang==='so'?['Axad','Isniin','Talaado','Arbaco','Khamiis','Jimce','Sabti'][d.getDay()]:fmt.format(d))}</span>`).join('')}</div>`}
 function medal(i,big){const p=passed(i);return `<span class="medal${big?' big':''}"><span>${p?ic('check',big?34:22):i+1}</span></span>`}
-function nav(){const r=route().v,cur={level:'tajweed',review:'tajweed',surah:'quran',hifzs:'hifz'}[r]||r;const items=[['path','home'],['tajweed','book'],['quran','quran'],['hifz','head'],['progress','chart']];
+function nav(){const r=route().v,cur={level:'tajweed',review:'tajweed',sifaat:'tajweed',surah:'quran',hifzs:'hifz'}[r]||r;const items=[['path','home'],['tajweed','book'],['quran','quran'],['hifz','head'],['progress','chart']];
   const h=items.map(([k,n])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(n)}<span>${t(k)}</span></a>`).join('');$('#topnav').innerHTML=h;$('#tabbar').innerHTML=h}
 
 /* support */
@@ -699,7 +700,7 @@ function viewHome(){const c=current(),L=lv(c),tx=xpOn(today()),np=npassed();
   </div><div style="margin-top:18px">${ytCard()}</div></div></section>`}
 function viewTajweed(){const np=npassed();
   return `<section class="band hero"><div class="wrap"><h1>${t('pathT')}</h1><p style="margin:8px 0 0;opacity:.9;max-width:62ch">${t('pathS',PASS)}</p><div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn white" href="#level-${current()+1}">${allDone()?t('revisit'):readCount(current())?t('cont',current()+1):t('start',current()+1)} ${fwd()}</a><a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)" href="#review">${t('reviewBtn')}</a></div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div></div><span class="pill ok">${ic('star',16)} ${t('nDone',np,N)}</span></div>
+  <section class="band"><div class="wrap">${sifaatLink()}<div class="sec-h"><div></div><span class="pill ok">${ic('star',16)} ${t('nDone',np,N)}</span></div>
   <div class="tiles">${LEVELS.map((_,i)=>tile(i)).join('')}</div></div></section>`}
 function hifzCard(){const ks=Object.keys(S.hifz).map(Number);return `<div class="card" style="display:grid;gap:12px"><h3>${t('hifzProg')}</h3><p class="muted sm" style="margin:0">${hTotal()} ${t('hifzStat')} · ${hSurDone()} ${t('surStat')}</p>${ks.length?`<div class="surs">${ks.map(n=>surCard(SM(n),'#hifz-'+n,hBar(n))).join('')}</div>`:`<p class="muted" style="margin:0">${t('none')}</p>`}</div>`}
 
@@ -707,13 +708,13 @@ window.NA={get S(){return S},hDone,SM,setName(v){S.name=v;save()},lv,t,COL,N,esc
 /* routing and rendering */
 function route(){const h=location.hash.slice(1),m=h.match(/^level-(\d+)$/);if(m){const n=+m[1];if(n>=1&&n<=N)return {v:'level',i:n-1}}
   const s=h.match(/^(surah|hifz)-(\d+)$/);if(s&&+s[2]>=1&&+s[2]<=114)return {v:s[1]==='surah'?'surah':'hifzs',n:+s[2]};
-  if(['review','progress','tajweed','quran','hifz'].includes(h))return {v:h};return {v:'path'}}
+  if(['review','progress','tajweed','quran','hifz','sifaat'].includes(h))return {v:h};return {v:'path'}}
 let last='';
 function applyLang(){document.documentElement.lang=S.lang;document.documentElement.dir=rtl()?'rtl':'ltr';$('#langsel').value=S.lang;setSync(!!cloud)}
 function render(){const r=route(),key=r.v+(r.i??'')+(r.n??'');
   if(key!==last){if(r.v==='level'){ui.tab='learn';const f=LEVELS[r.i].lessons.findIndex((_,j)=>!S.read[r.i+'-'+j]);ui.lesson=f<0?0:f}ui.quiz=null;ui.deck=null;last=key;window.scrollTo(0,0)}
   applyLang();nav();
-  $('#app').innerHTML=r.v==='level'?viewLevel(r.i):r.v==='review'?viewReview():r.v==='progress'?viewProgress():r.v==='tajweed'?viewTajweed():r.v==='quran'?viewQuran():r.v==='surah'?viewSurah(r.n):r.v==='hifz'?viewHifz():r.v==='hifzs'?viewHifzSurah(r.n):viewHome()}
+  $('#app').innerHTML=r.v==='level'?viewLevel(r.i):r.v==='review'?viewReview():r.v==='progress'?viewProgress():r.v==='tajweed'?viewTajweed():r.v==='quran'?viewQuran():r.v==='surah'?viewSurah(r.n):r.v==='hifz'?viewHifz():r.v==='hifzs'?viewHifzSurah(r.n):r.v==='sifaat'?viewSifaat():viewHome()}
 window.addEventListener('hashchange',render);
 function setLang(l){if(!UI[l])return;GC('language/'+l);S.lang=l;S.langSet=true;save();render()}
 
