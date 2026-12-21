@@ -383,7 +383,7 @@ const xpOn=k=>(S.days[k]&&S.days[k].xp)||0;
 const totalXP=()=>Object.values(S.days).reduce((a,d)=>a+d.xp,0);
 function streak(){let n=0,i=xpOn(today())>0?0:1;while(xpOn(dkey(dayAgo(i)))>0){n++;i++}return n}
 const passed=i=>!!(S.quiz[i]&&(S.quiz[i].passed||S.quiz[i].best>=PASS));
-const unlocked=i=>i===0||passed(i-1);
+const unlocked=i=>true; // all levels open (2026-12-21)
 const readCount=i=>LEVELS[i].lessons.filter((_,j)=>S.read[i+'-'+j]).length;
 const allRead=i=>readCount(i)===LEVELS[i].lessons.length;
 const mastered=i=>LEVELS[i].cards.filter((_,j)=>(S.cards[i+'-'+j]||0)>=MASTER).length;
