@@ -753,5 +753,13 @@ render();
 </script>
 <script data-goatcounter="https://nooracademy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="keep.js?v=4" defer></script>
+<script>/* count payment-button clicks (2026-12-21); only the owner sees these in GoatCounter */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href],#payChk');if(!a)return;
+var h=a.getAttribute('href')||'',inPay=!!a.closest('.pay'),p=null;
+if(h.indexOf('paypal.com')>-1)p=inPay?'pay-box/paypal':'support/paypal';
+else if(inPay&&h.indexOf('mailto:')===0)p='pay-box/email';
+else if(a.id==='payChk')p='pay-box/check';
+if(p){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:p,event:true})}catch(x){}}},true);
+</script>
 </body>
 </html>
